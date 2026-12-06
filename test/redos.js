@@ -1,12 +1,13 @@
-import test from 'node:test'
-import assert from 'assert'
-import expand from '../index.js'
+var test = require('tape')
+var expand = require('..')
+var performance = require('perf_hooks').performance
 
-test('redos', function () {
-  const str = '{a}' + ','.repeat(100000) + '\u0000'
-  const startTime = performance.now()
+test('redos', function (t) {
+  var str = '{a}' + ','.repeat(100000) + '\u0000'
+  var startTime = performance.now()
   expand(str)
-  const endTime = performance.now()
-  const timeTaken = endTime - startTime
-  assert.ok(timeTaken < 1000, `Expected time (${timeTaken}ms) to be less than 1000ms`)
+  var endTime = performance.now()
+  var timeTaken = endTime - startTime
+  t.ok(timeTaken < 1000, 'Expected time (' + timeTaken + 'ms) to be less than 1000ms')
+  t.end()
 })
